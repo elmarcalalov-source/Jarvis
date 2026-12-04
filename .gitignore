@@ -13,3 +13,6 @@ release/
 
 # Geçici yerel ajan çalışma çıktıları
 /.agent-work/
+
+# Jarvis: yerli build çıxışları
+/dist/

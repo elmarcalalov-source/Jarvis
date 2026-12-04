@@ -1,0 +1,10 @@
+[Unit]
+Description=Jarvis: weekly upstream sync
+
+[Timer]
+OnCalendar=Mon 10:00
+Persistent=true
+RandomizedDelaySec=15min
+
+[Install]
+WantedBy=timers.target

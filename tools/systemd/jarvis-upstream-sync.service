@@ -1,0 +1,12 @@
+[Unit]
+Description=Jarvis: weekly upstream (AvenoxBeyin) sync into a review branch
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# Adjust the path if the repository lives elsewhere.
+WorkingDirectory=%h/Projects/jarvis
+ExecStart=%h/Projects/jarvis/tools/upstream-sync.sh --publish
+Nice=10
+TimeoutStartSec=45min
