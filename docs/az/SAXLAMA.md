@@ -68,10 +68,13 @@ Updater yalnız `X.Y.Z` formasını qəbul edir və böyük rəqəm `3` qalmalı
 python3 scripts/run_v3_tests.py
 tools/build-release.sh                                   # dist/ altına yığır
 python3 scripts/verify_v3_release.py --package dist/beyin-v3-X.Y.Z.zip --baseline <əvvəlki-buraxılış>.zip
-git tag vX.Y.Z && git push origin main vX.Y.Z
-gh release create vX.Y.Z dist/beyin-v3-X.Y.Z.zip dist/beyin-v3-X.Y.Z.zip.sha256 \
+git push origin main
+gh release create vX.Y.Z --repo elmarcalalov-source/Jarvis --target main --latest \
+   dist/beyin-v3-X.Y.Z.zip dist/beyin-v3-X.Y.Z.zip.sha256 \
    dist/jarvis-extras-X.Y.Z.zip dist/jarvis-extras-X.Y.Z.zip.sha256 --title "Jarvis X.Y.Z" --notes-file <qeydlər>
 ```
+
+Etiketi `gh release create --target main` özü GitHub-da yaradır. Yerli `vX.Y.Z` etiketləri upstream-dən gəlir və upstream commit-lərinə baxır — onları **push etmə** (`git push --tags` işlətmə), yoxsa Jarvis buraxılışı upstream koduna bağlanar.
 
 Buraxılış **draft və ya prerelease olmamalıdır** — updater yalnız sabit `releases/latest`-i görür. Tanıtım videosu (`Jarvis.mp4`) git-də saxlanmır; README-dəki keçid `v3.21.0` buraxılışının faylına baxır.
 
