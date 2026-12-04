@@ -18,12 +18,17 @@ import urllib.parse
 import urllib.request
 sys.dont_write_bytecode = True
 
-OFFICIAL = 'https://api.github.com/repos/avenoxai/avenoxbeyin/releases/latest'
-WEB = 'https://github.com/avenoxai/avenoxbeyin/releases/'
+# Jarvis update channel: the one place that names the release repository (upstream: avenoxai/avenoxbeyin).
+# Releases are only ever requested from CHANNEL. The upstream names stay in OFFICIAL_WEBS so that a
+# release cache written before a vault switched to Jarvis still validates; the Jarvis installer
+# hook (beyin_v3_jarvis.prepare) drops such a cache.
+CHANNEL = 'elmarcalalov-source/Jarvis'
+OFFICIAL = 'https://api.github.com/repos/' + CHANNEL + '/releases/latest'
+WEB = 'https://github.com/' + CHANNEL + '/releases/'
 # Exact official repository slugs. A GitHub rename (avenoxai/avenoxbeyin -> avenoxai/beyin)
 # keeps the old API URL working through a redirect, but the API then reports asset URLs under
 # the new name. Both names are accepted, nothing broader: the old name must never be recreated.
-OFFICIAL_WEBS = tuple('https://github.com/' + slug + '/releases/' for slug in ('avenoxai/avenoxbeyin', 'avenoxai/beyin'))
+OFFICIAL_WEBS = tuple('https://github.com/' + slug + '/releases/' for slug in (CHANNEL, 'avenoxai/avenoxbeyin', 'avenoxai/beyin'))
 MAX_PACKAGE = 32 * 1024 * 1024
 DAY = 86400
 FRESH = 7 * DAY
