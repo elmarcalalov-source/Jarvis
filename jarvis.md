@@ -15,7 +15,6 @@ Bu depoda `beyin.md` adlı fayl da var: o, mühərrikin orijinal (upstream) sən
 ## Əvvəlcə: sən haradasan?
 
 - **Jarvis artıq `jarvis-install.ps1` ilə qurulub** (vault-da `.beyin-version` və `.agents/skills/jarvis-tanis/SKILL.md` var, istifadəçi tanışlığı davam etdirmək istəyir): 1-5-ci addımları təkrarlama; `jarvis-tanis` bacarığındakı "İlk tanışlıq: tam axın" bölməsini icra et (bu faylın 6-10-cu addımları ilə eynidir).
-
 - **Terminalın və fayl girişin var (Claude Code və bənzəri):** aşağıdakı addımlarla davam et.
 - **Terminalın yoxdur (məsələn, claude.ai veb söhbəti və ya mobil tətbiq):** qurulumu özün edə bilməzsən və etmiş kimi davranma. İstifadəçiyə Azərbaycan dilində, qısa izah et:
 
@@ -219,7 +218,8 @@ python3 "<tmp>/pkg/scripts/install_v3.py" --vault "<vault>"
 ```text
 <python> .claude/scripts/beyin_v3_jarvis.py seed
 ```
- Lazım olsa `<python> beyin.py rollback` ilə tam geri qaytarılır. Şəbəkə xətası (məsələn `http_403`) "yenidir" demək deyil.
+
+Lazım olsa `<python> beyin.py rollback` ilə tam geri qaytarılır. Şəbəkə xətası (məsələn `http_403`) "yenidir" demək deyil.
 
 **AvenoxBeyin-dən Jarvis-ə keçid:** vault başqa paylamadan (orijinal AvenoxBeyin) qurulubsa və `update` `noop` qaytarırsa, amma `.agents/skills/jarvis-tanis/SKILL.md` yoxdursa, 3a-dakı installer əmrini eyni `<vault>` üzərində işlət: qeydlər və mövcud kimlik (Core.md) qorunur, yalnız idarə olunan fayllar və yeniləmə kanalı Jarvis-ə keçir.
 
