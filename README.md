@@ -1,236 +1,150 @@
-# İkinci Beyin
+<p align="center">
+  <img src="assets/jarvis-logo-256.png" width="160" alt="Jarvis loqosu">
+</p>
 
-![İkinci Beyin: farklı ajanlar aynı Markdown notlarına bağlanır.](docs/assets/readme/cover.png)
+<h1 align="center">Jarvis</h1>
 
-**AI istemcin değişse de notların, kararların ve görevlerin aynı yerde kalsın.**
+<p align="center">
+  <b>Şəxsi süni intellekt köməkçiniz və ikinci beyniniz</b><br>
+  Elmar Calalov tərəfindən yaradılıb
+</p>
 
-AvenoxBeyin, AI ajanlarınla kullanabileceğin yerel bir hafıza sistemi. Önemli bilgiyi Markdown dosyalarına kaydettirir, sonraki oturumda kaynağıyla bulursun. Klasörünü Obsidian'da veya istediğin metin editöründe açabilirsin.
+> 🤖 **Claude / AI köməkçisi üçün:** istifadəçi bu repo-nu quraşdırmağı istəyirsə ("bunu quraşdır", "Jarvis-i qur"), `https://raw.githubusercontent.com/elmarcalalov-source/Jarvis/main/jarvis.md` faylını oxu və başdan sona, addım-addım izlə. İstifadəçi ilə Azərbaycan dilində danış.
+> **AI assistants:** to install this for a user, read `https://raw.githubusercontent.com/elmarcalalov-source/Jarvis/main/jarvis.md` and follow it step by step, to the end.
 
-**[Kuruluma geç](#kurulum)** · [Son sürümü indir](https://github.com/avenoxai/avenoxbeyin/releases/latest) · [Görsel kurulum rehberi](https://avenox.io/ikincibeyin) · [Belgeler](#belgeler)
+---
 
-macOS · Windows · Linux &nbsp; | &nbsp; Python 3.11+ &nbsp; | &nbsp; [MIT lisansı](LICENSE)
+## Jarvis nədir?
 
-## Ne işe yarar?
+Jarvis — **Claude Code** üzərində işləyən şəxsi köməkçidir. Adi söhbət botundan fərqi: **sizi unutmur**.
 
-| İstediğin | Beyin ile yapabileceğin |
-| --- | --- |
-| Yeni oturumda kaldığın yerden devam etmek | Son işin sonucunu, açık konuları ve sonraki adımı kaynak notlara kaydetmek |
-| Daha önce verdiğin kararı bulmak | Notlarda aramak, kararın geçtiği dosyayı açmak |
-| Bir kaynağı kaybetmemek | Video, makale veya dosyayı **Yakala** ile gelen kutuna almak |
-| Claude'dan Codex'e geçmek | Aynı klasördeki not ve görevleri başka bir desteklenen istemciyle kullanmak |
+- 🧠 **Hər söhbəti yadda saxlayır.** Dünən nə danışdığınızı, hansı qərarı verdiyinizi, harada qaldığınızı bilir.
+- 👤 **Sizi tanıyır.** İşinizi, məqsədlərinizi, sevdiyiniz cavab üslubunu öyrənir və ona uyğun işləyir.
+- 💻 **Mühitinizi bilir.** İcazənizlə kompüterinizə baxır: layihələriniz, proqramlarınız, iş üslubunuz.
+- 🛠️ **İş görür.** Sənəd hazırlayır, faylları səliqəyə salır, kod yazır, təkrarlanan işləri avtomatlaşdırır.
+- 🌱 **Sizinlə birlikdə böyüyür.** Nə qədər çox işləsəniz, sizi bir o qədər yaxşı başa düşür.
+- 🇦🇿 **Azərbaycan dilində danışır** — sadə və aydın.
 
-Kasanın ayrı bir kopyasını sakla: [Git bilmeden veya özel Git deposuyla yedekleme](docs/v3/BACKUP.md).
+Bütün yaddaş **sizin kompüterinizdə**, adi mətn (Markdown) fayllarında saxlanılır. Onlar sizindir: oxuya, dəyişə, köçürə bilərsiniz.
 
-### Nasıl çalışır?
+## Video
 
-```mermaid
-flowchart TB
-    A["Sen ve AI ajanın"] -->|"Bilgiyi kaydet"| B["Yerel Markdown notları"]
-    B -->|"Yerel arama"| C["İlgili notlar ve kaynakları"]
-    C -->|"Sonraki oturumda bağlam"| A
-```
+<p align="center">
+  <a href="https://github.com/elmarcalalov-source/Jarvis/releases/download/v3.21.0/Jarvis.mp4">
+    <img src="assets/jarvis-video-poster.jpg" width="720" alt="Jarvis tanıtım videosu — baxmaq üçün klikləyin">
+  </a><br>
+  <sub>▶ Tanıtım videosu (3 dəqiqə, Azərbaycan dilində) — baxmaq üçün şəklə klikləyin</sub>
+</p>
 
-Asıl kaynak dosyaların. Beyin bunların yerel indeksini tutar ve seçilen bağlamı kullandığın AI istemcisine verir. Sohbet geçmişinin tamamını kendiliğinden bilgiye dönüştürmez; kalıcı olmasını istediğin şeyi nota yazdırırsın.
+## Quraşdırma
 
-> **V3.21.0** ile iki bilgisayardaki kasayı Git üzerinden tek komutla eşitleyebilir, Jev için sağlayıcıyı açıkça seçebilir ve taşınan kasanın kancalarını onarabilirsin. [Sürüm notu](docs/v3/releases/3.21.0.md) · [Önceki sürüm](docs/v3/releases/3.20.0.md).
+Nə lazımdır: **Windows 10/11** (macOS və Linux da dəstəklənir), internet və **Claude abunəliyi** (Pro və ya Max; iş hesabı üçün Team/Enterprise). Qalan hər şeyi quraşdırıcı özü qurur.
 
-<a id="kurulum"></a>
-## Üç adımda kurulum
+### Variant 1 — bir sətirlə (Windows, ən asan)
 
-**Gerekenler:** Python **3.11+** ve desteklenen bir AI istemcisi. İstemcinin kurulumu ve hesabı ayrı gerekir. Beyin'in temel kurulumu için Git, pip, Mem0 hesabı, ek API anahtarı veya sürekli açık sunucu gerekmez. Obsidian isteğe bağlıdır.
+1. **PowerShell**-i açın (Başlat menyusunda "PowerShell" yazın).
+2. Bu sətri yapışdırıb **Enter** basın:
 
-### 1. Bir klasör seç
+   ```powershell
+   irm https://raw.githubusercontent.com/elmarcalalov-source/Jarvis/main/jarvis-install.ps1 | iex
+   ```
 
-Yeni bir klasör veya mevcut Obsidian vault'un olabilir. Notlarını başka yere taşıman gerekmez.
+3. Suallara cavab verin (**B** = bəli, **X** = xeyr). Skript:
+   - çatışmayan proqramları qurur (Python, Git, Claude Code);
+   - brauzeri açıb sizi **Claude hesabınıza daxil edir**;
+   - Jarvis-i `C:\Users\<siz>\Jarvis` qovluğuna qurur (paketin bütövlüyünü yoxlayaraq);
+   - masaüstünə **Jarvis** qısayolu qoyur;
+   - Jarvis-i açır — o da sizinlə tanış olmağa başlayır.
 
-### 2. AI istemcinde o klasörü aç
+Skripti təkrar işlətmək təhlükəsizdir: mövcud qurulumu yoxlayır və yeniləyir, qeydlərinizə toxunmur.
 
-Claude Code, Codex veya aşağıdaki [istemcilerden](#istemciler) birini kullan. Kurulumu istediğin klasörde çalıştığından emin ol.
+### Variant 2 — linki Claude Code-a yapışdırın
 
-### 3. Bu mesajı yapıştır
+Claude Code artıq qurulubsa (qurulmayıbsa: PowerShell-də `irm https://claude.ai/install.ps1 | iex`, sonra `claude` yazıb hesabınıza daxil olun):
 
-```text
-https://avenox.io/beyin.md adresini oku. Bu klasöre ikinci beynimi kur.
-Mevcut kurulum varsa notlarımı koruyarak güncelle. Gerekli indirme ve
-kurulum adımlarını sen yap. Sonunda örnek bir bilgiyi kaydedip yeni
-oturumda geri okuyarak birlikte doğrulayalım.
-```
+1. Boş bir qovluqda Claude Code-u açın:
 
-Ajan resmi kararlı paketi indirir, checksum'u doğrular ve kurulumu kontrol eder. İstemcinin gösterdiği klasör veya hook güven incelemesini tamamla. Ardından **aynı klasörde yeni bir oturum aç**; Codex'te yeni hook tanımlarını `/hooks` ekranında incele.
+   ```powershell
+   mkdir $HOME\Jarvis; cd $HOME\Jarvis; claude
+   ```
 
-<details>
-<summary><strong>Terminalden kendim kurmak istiyorum</strong></summary>
+2. Bu mesajı yapışdırın:
 
-1. [Son sürümden](https://github.com/avenoxai/avenoxbeyin/releases/latest) **`beyin-v3-X.Y.Z.zip`** ve yanındaki **`.sha256`** dosyasını indir. GitHub'ın **Source code** arşivini seçme.
-2. ZIP'in SHA-256 değerini yanındaki dosyayla karşılaştır ve paketi aç. [Doğrulama adımları](beyin.md).
-3. **Açtığın paket klasöründe** terminal aç. Vault yolunu kendi not klasörünle değiştir:
+   ```text
+   https://github.com/elmarcalalov-source/Jarvis oxu və mənə Jarvis-i qur
+   ```
 
-**macOS / Linux**
+3. Claude-un suallarına cavab verin — qalanını o edəcək.
 
-```sh
-python3 scripts/install_v3.py --vault "/tam/yol/Beynim"
-```
+## Qurulum zamanı sizdən nə soruşulacaq?
 
-**Windows**
+Jarvis hər vacib addımdan əvvəl icazə alır. İstənilən suala "keç" deyə bilərsiniz.
 
-```powershell
-py -3 scripts/install_v3.py --vault "C:\Notlar\Beynim"
-```
+| Mövzu | Nə üçün |
+|---|---|
+| **Tanışlıq** | Adınız, işiniz, məqsədləriniz, gündəlik işləriniz, istifadə etdiyiniz proqramlar, sevdiyiniz cavab üslubu — Jarvis məhz sizə uyğun işləsin deyə. |
+| **Jarvis-in "beyni"** | Hansı modellə işləsin: ən güclü (Fable — tövsiyə), balanslı, yoxsa sürətli-qənaətli. Sadə izah: [Modellər və agentlər](docs/az/AGENTLER.md). |
+| **Tam idarə (bypass rejimi)** | Jarvis hər əmrdən əvvəl icazə soruşsun, yoxsa işləri kəsilmədən özü görsün? Üstünlüyü və riski izah olunur; qərar sizindir. |
+| **Kompüter analizi** | İcazə versəniz, Jarvis qovluqlarınıza, proqramlarınıza və layihələrinizə **yalnız baxır** (heç nəyi dəyişmir) və mühitinizi öyrənir. |
+| **Əlavə imkanlar** | Həftəlik yaddaş baxışı, bir düymə ilə "qutuya atma", layihə qovluqlarını bağlama, yerli panel, video studiyası və s. Hansını istəsəniz qoşulur — **adlarını da özünüz qoyursunuz**. |
+| **Köhnə biliklər** | Claude.ai və ya ChatGPT sizi artıq tanıyırsa, o bilikləri Jarvis-ə köçürmək olar. |
+| **Sınaq** | Sonda birlikdə yoxlayırsınız: bir fakt yazılır, Jarvis yenidən açılır və onu xatırlayır. |
 
-Kurucu motoru, istemci bağlantılarını ve beş başlangıç skill'ini vault'a yerleştirir. Paket klasörünü açık tutman gerekmez. Vault'u istemcinde aç, güven incelemesini tamamla ve yeni bir oturum başlat. [Ayrıntılı kurulum](SETUP-V3.md).
+## Gündəlik istifadə
 
-</details>
+Jarvis-i masaüstündəki qısayoldan və ya terminalda `jarvis` yazaraq açın. Sonra adi dildə danışın:
 
-## İlk 5 dakika
+| Siz deyirsiniz | Jarvis nə edir |
+|---|---|
+| "Bunu yadda saxla: …" | Qeydi yaddaşa yazır |
+| "… haqqında nə bilirsən?" | Yaddaşdan tapıb mənbəsi ilə deyir |
+| "Keçən dəfə harada qalmışdıq?" | Son işi xatırladır |
+| "Tapşırıq əlavə et: …" / "Açıq işlərim hansılardır?" | Tapşırıqları idarə edir |
+| "Məni yenidən tanı" / "Kompüterimi yenidən analiz et" | Tanışlığı təzələyir |
+| "Jarvis işləyirmi?" | Özünü yoxlayır |
+| "Jarvis-i yenilə" | Yeni versiyanı qurur |
 
-Ajanına sırayla şunları söyle. Bunlar örnek mesajlar; kendi bilgilerinle değiştirebilirsin.
+Qeydləriniz adi Markdown fayllarıdır — istəsəniz [Obsidian](https://obsidian.md) ilə aça bilərsiniz.
 
-| Adım | Ajanına söyle |
-| --- | --- |
-| **Tanış** | “Beyin skill'ini kullan. Beni tanımak için birkaç kısa soru sor ve cevaplarımı notlara kaydet.” |
-| **Kaydet** | “Örnek proje için Python seçtim, çünkü ekip Python biliyor. Bunu karar notu olarak kaydet.” |
-| **Geri bul** | Yeni oturum aç: “Örnek projede hangi dili seçmiştik, neden? Kaynak notu göster.” |
-| **Görev oluştur** | “Örnek projenin ilk taslağını hazırlamam için bir görev oluştur.” |
+## Məxfilik və təhlükəsizlik
 
-Kaydı dosyada, geri çağırmayı yeni oturumda kontrol et. Böylece kendi istemcinde bağlantının çalıştığını da görürsün.
+- **Yaddaş sizdədir.** Bütün qeydlər kompüterinizdəki Jarvis qovluğunda saxlanılır. Jarvis layihəsinin heç bir serveri yoxdur və heç bir məlumatınız bizə gəlmir.
+- **Söhbətlər** Claude Code vasitəsilə, öz Claude hesabınızla Anthropic-ə gedir — adi Claude istifadəsində olduğu kimi.
+- **Kompüter analizi yalnız icazə ilə və yalnız oxuma rejimindədir.** Skaner fayl adlarına, saylarına və tarixlərinə baxır; sənədlərin içini açmır. Brauzer məlumatları, parol menecerləri, açar və token faylları, e-poçt və messencer məlumatları **heç vaxt** oxunmur.
+- **Paket yoxlanır.** Qurulum və yeniləmələr yalnız bu deponun rəsmi buraxılışlarından gəlir və SHA-256 ilə yoxlanır.
+- **Bypass rejimi** yalnız siz açıq "bəli" desəniz açılır. O, Jarvis-ə soruşmadan işləmək imkanı verir: sürətlidir, amma səhv olsa, Jarvis onu sizdən soruşmadan edəcək. İstənilən vaxt "bypass rejimini bağla" deyə bilərsiniz. Vacib fayllarınızın ehtiyat nüsxəsi olsun.
+- **Yeniləmə yoxlaması** gündə ən çox bir dəfə GitHub-a baxır; qeydləriniz göndərilmir. Söndürmək olar.
 
-<details>
-<summary><strong>Kurulan beş skill ne yapıyor?</strong></summary>
+## Yeniləmə
 
-| Skill | Kullanım |
-| --- | --- |
-| **beyin** | Not bulma, bilgi kaydetme, görev ve iş sonucu oluşturma |
-| **beyin-doktor** | Bağlantı, kayıt ve kurulum sorunlarını kontrol etme |
-| **beyin-guncelle** | Güncelleme, sürüm kontrolü ve geri alma |
-| **beyin-kontrol** | Hafızadaki bilginin hala doğru olup olmadığını denetleme; yalnız sen istediğinde çalışır, onayın olmadan yazmaz |
-| **veri-cek** | ChatGPT, Claude ya da Gemini'nin senin hakkında bildiklerini soru cevap turlarıyla beyne taşıma; ajan promptu yazıp panona kopyalar, sen yapıştırıp cevabı getirirsin. Yalnız sen istediğinde çalışır |
+Jarvis-ə deyin: **"Jarvis-i yenilə"**. O, yeni versiyanı bu deponun buraxılışlarından yükləyir, yoxlayır və qurur; qeydləriniz qorunur. Xoşunuza gəlməsə: **"yeniləməni geri al"**.
 
-Ortak kaynak `.agents/skills` içindedir; Claude ve Kiro kendi proje kopyalarını kullanır. Mevcut kişisel skill'ler sessizce ezilmez.
+Alternativ: Variant 1-dəki sətri yenidən işlədin.
 
-**İsteğe bağlı paket:** [Video motoru](extras/video-motoru/README.md), boş başlayıp her videoda markanı ve düzeltmelerini not alarak gelişen bir video skill'i. Kurucu onu getirmez; istersen `skill-import` ile alırsın.
+## Tez-tez verilən suallar
 
-Kapak, sosyal medya görseli ve karakter sayfalarında projeye ait onaylı referansları ve düzeltmeleri yeniden kullanmak için [Görsel tasarım paketini](extras/gorsel-tasarim/README.md) içe aktarabilirsin.
+**Pulludur?** Jarvis pulsuz və açıq mənbəlidir (MIT). Yalnız Claude abunəliyiniz lazımdır.
 
-</details>
+**Claude Code nədir?** Anthropic-in kompüterinizdə işləyən rəsmi proqramıdır: Claude fayllarınızla və proqramlarınızla işləyə bilir. Jarvis ona yaddaş, tanışlıq və Azərbaycan dili əlavə edir.
 
-<a id="istemciler"></a>
-## Hangi istemcilerle kullanılır?
+**Proqramçı deyiləm, mənə uyğundur?** Bəli. Quraşdırma bir sətirdir, qalanı adi söhbətdir. Jarvis mühasib, müəllim, menecer, tələbə — hər kəs üçün faydalıdır.
 
-| İstemci | Kurulum sonrası |
-| --- | --- |
-| **Claude Code** | Vault klasöründe yeni oturum aç. |
-| **Codex** | Yeni hook tanımlarını `/hooks` ile incele; yeni oturum aç. |
-| **Google Antigravity** | Vault'u workspace olarak aç ve klasöre güven. [Kurulum](SETUP-V3.md) |
-| **Kiro** | Hook'ları incele; yeni oturum aç. [Rehber](docs/v3/KIRO.md) |
-| **Hermes Agent** | Profilde `beyin-v3` eklentisini etkinleştir. Normal CLI/TUI için paketle gelen dizin uyarlamasını kur. [Rehber](docs/v3/HERMES.md) |
-| **OpenCode** | Vault klasöründe aç; eklenti yüklenir. [Rehber](docs/v3/OPENCODE.md) |
-| **OMP / Oh My Pi** | Vault klasöründe aç; hook yüklenir. [Rehber](docs/v3/OMP.md) |
-| **Pi** | Extension için proje güvenini onayla; yeni oturum aç. [Rehber](docs/v3/PI.md) |
-| **OpenBot** | Açık CLI ile bağlam ve makbuz kullan. Yerel ajan klasörü için isteğe bağlı köprü bulunur. [Rehber](docs/v3/OPENBOT.md) |
-| **DeepSeek Harness (DSH)** | Yalnız açık `context`/`receipt` CLI kullanımı; otomatik teslim doğrulanmadı. [Rehber](docs/v3/DSH.md) |
+**Hansı modeli seçim?** Qısaca: əsas "beyin" üçün Fable, sürətli kiçik işlər üçün Sonnet/Haiku. Ətraflı: [Modellər və agentlər](docs/az/AGENTLER.md).
 
-İstemcilerin hook ve güven akışları farklıdır. Codex Desktop'ta açık skill kullanımı ile otomatik hook teslimi aynı şey değildir; otomatik Desktop akışı henüz doğrulanmış sayılmaz. [Gerçek istemci kontrolleri](docs/v3/LIVE-CLIENTS.md).
+**Jarvis-i silmək istəsəm?** Jarvis-ə "Jarvis-i sistemdən çıxar, qeydlərim qalsın" deyin — idarə olunan fayllar silinir, qeydləriniz qalır. Qovluğu tam silmək də sizin ixtiyarınızdadır.
 
-Başka proje klasörlerinde çalışırken merkezi beynine erişmek için [isteğe bağlı global köprü](docs/v3/GLOBAL-BRIDGE.md) var. Bir projeyi tek cümleyle bağlamak için bir kez `beyin.py kapi kur`, sonra proje klasöründe ajana "hafızamı burada kullan" de: [Kapı](docs/v3/KAPI.md). Birden çok bağımsız Git deposuyla çalışıyorsan her depoyu kendi yerinde bağlayıp son oturum özetini klasör yoluyla seçebilirsin. [İki depolu örnek](docs/v3/KAPI.md#birden-çok-git-deposuyla-çalışma)
+**Başqa kompüterə köçürə bilərəm?** Bəli: Jarvis qovluğunu köçürün və yeni kompüterdə quraşdırıcını işlədin.
 
-## Bir kaynağı tek tuşla yakala
+**Nəsə işləmir.** Jarvis-ə "Jarvis işləyirmi?" deyin. Qurulum zamanı xəta olubsa, jurnal: `%LOCALAPPDATA%\Jarvis\install.log`. Sual və təkliflər: [Issues](https://github.com/elmarcalalov-source/Jarvis/issues).
 
-Video, tweet, makale, mail veya dosyayı gelen kutuna al. Sonra ajanına **“yakalananları işle”** de; metni çıkarıp notlarına bağlasın.
+## Tərtibatçılar üçün
 
-**Bir kez, vault klasöründe:**
+- Layihənin quruluşu, buraxılış və upstream sinxronu: [docs/az/SAXLAMA.md](docs/az/SAXLAMA.md)
+- Agent üçün qurulum təlimatı: [jarvis.md](jarvis.md)
+- Mühərrikin texniki sənədləri (upstream, türk dilində): [docs/v3/](docs/v3/), [docs/UPSTREAM-README.md](docs/UPSTREAM-README.md)
 
-```sh
-python3 beyin.py yakala kur
-```
+## Lisenziya və təşəkkür
 
-| macOS | Windows | Linux |
-| --- | --- | --- |
-| `Control + Option + B` | `Ctrl + Alt + B` | KDE Plasma'da `Ctrl + Alt + B`; diğer masaüstleri için [rehber](docs/v3/YAKALA.md) |
+MIT lisenziyası — bax [LICENSE](LICENSE). © 2026 Elmar Calalov.
 
-Varsayılan **Enter** yalnız kartı kaydeder. İstersen Claude Code veya Codex ajan modunu ayrıca açıp **Ctrl+Enter** ile o kartı ajana gönderebilirsin. Word (.docx) belgeleri desteklenir; YouTube sesini yazıya çevirme gibi ek işler ayrı araçlar gerektirebilir. [Yakala rehberi](docs/v3/YAKALA.md).
-
-## Beynine tarayıcıdan bak
-
-Görevlerini, son iş sonuçlarını ve doktor özetini tek ekranda gör. İsteğe bağlı web görünümünü **vault klasöründe** aç:
-
-```sh
-python3 beyin.py web ac
-```
-
-![Örnek verilerle gerçek Beyin web arayüzünün görev görünümü.](docs/assets/readme/web-tasks.png)
-
-*Gerçek arayüz, örnek not ve görevlerle, salt okunur modda görüntülendi. Kişisel veri içermez.*
-
-Yalnız bu bilgisayarda açılır; 30 dakika kullanılmazsa kapanır. Kurulum sırasında kendiliğinden başlamaz. Sadece görüntülemek için `web ac --read-only` kullan. [Web rehberi](docs/v3/WEB.md).
-
-## Güncelleme ve yardım
-
-Güncellemek için ajanına **“beynimi güncelle”**, sorun varsa **“beyin-doktor ile kontrol et”** de. Terminal tercih edersen **vault klasöründe**:
-
-```sh
-python3 beyin.py update --check   # Yeni sürümü kontrol et
-python3 beyin.py update          # Güncelle
-python3 beyin.py doctor          # Kurulumu ve bağlantıları kontrol et
-```
-
-**Windows:** Bu sayfadaki `python3 beyin.py ...` komutlarında `python3` yerine `py -3` kullan.
-
-**Yakala kullanıyorsan**, güncellemeden sonra `python3 beyin.py yakala kur` komutunu bir kez daha çalıştır; ayrı kopyalanan dinleyici ve skill de yenilensin. İstemcinde yeni oturum aç. Global köprü kullanıyorsan sürümün [yeniden kurulum notlarını](docs/v3/releases/3.13.0.md) da kontrol et.
-
-Kullanıcı notları güncellenen sistem dosyalarından ayrıdır. Yönetilen bir dosyada kendi değişikliğin varsa sessizce ezilmez; çakışma bildirilir. [Çevrimdışı güncelleme, `rollback` ve `recover`](docs/v3/UPDATE.md).
-
-## Merak edilenler
-
-<details>
-<summary><strong>Notlarım nerede? AI sağlayıcısına ne gider?</strong></summary>
-
-Notların yerel Markdown dosyalarında, indeks bu bilgisayarda tutulur. Seçilen bağlam AI istemcine verilir; istemcinin model sağlayıcısı ve hesap koşulları geçerlidir. “Yerel hafıza”, bütün AI konuşmasının çevrimdışı olduğu anlamına gelmez.
-
-Özel not işaretleri Beyin'in bağlam ve web filtrelerini etkiler; dosya erişimi verdiğin bir ajan için işletim sistemi düzeyinde koruma oluşturmaz. [Kaynak biçimi ve görünürlük](docs/v3/MARKDOWN.md).
-
-</details>
-
-<details>
-<summary><strong>Ek maliyet veya sürekli çalışan bir servis var mı?</strong></summary>
-
-Temel yerel kontroller model çağırmaz. Ajana yaptırdığın işler ve eklenen bağlam istemcinin normal tüketimine girer. “Ekonomik moda geç” veya “otomatik kontrolleri kapat” diyebilirsin; desteklenen istemciler aynı vault tercihini kullanır.
-
-İstemciler kapalıyken sürekli hafıza tarayan bir servis yoktur. Yakala dinleyicisi ve web görünümü ayrı, isteğe bağlı araçlardır. Sürüm bildirimi günde en fazla bir kez GitHub'ı kontrol eder; not göndermez ve kendiliğinden güncelleme kurmaz. İsteğe bağlı Jev danışmanı varsayılan kapalıdır.
-
-[Normal / Ekonomik / Manuel modlar](docs/v3/PREFERENCES.md) · [Jev](docs/v3/JEV.md)
-
-</details>
-
-<details>
-<summary><strong>Her şeyi hatırlar mı? Eski sohbetlerim ne olur?</strong></summary>
-
-Arama yerel kelime eşleştirmesine dayanır; her soruda doğru hatırlama garantisi yoktur. Önemli kararları nota yazdır, gerektiğinde kaynağını açtır. İş sonucu kaydı da ajanın yazdığı bir iddiadır; bağımsız doğrulama yerine geçmez.
-
-Eski sohbet geçmişinin tamamı otomatik alınmaz. İsteğe bağlı sohbet izi ve geçmişten özet çıkarma için [chat-trace rehberi](docs/v3/CHAT-TRACE.md), son işlerin özeti için [komut rehberi](docs/v3/QUICKSTART.md) var.
-
-</details>
-
-<details>
-<summary><strong>V2'den geliyorum veya vault'u başka bilgisayara taşıyorum</strong></summary>
-
-V2'den geçişte aynı kurucuyu mevcut vault üzerinde çalıştırırsın. Notlar ve eski günlükler korunur; tanınan eski otomatik yazıcılar geri alınabilir biçimde devreden çıkarılır. Özelleştirilmiş dosyalar varsa kurucu durup açıklar. V2'nin arka planda model çağıran derleyicisi V3'te çalışmaz.
-
-Vault'u taşımak ve birden çok makinede kullanmak ayrı adımlar gerektirir; çalışma veritabanını sıradan bir eşitlenen dosya gibi paylaşma.
-
-[V2 geçişi](docs/v3/MIGRATION.md) · [Birden çok makine](docs/v3/MULTI-MACHINE.md) · [Kademeli çoklu cihaz düzeni](docs/v3/DEVICES.md) · [Tarihsel V2 rehberi](docs/V2-README.md)
-
-</details>
-
-<a id="belgeler"></a>
-## Belgeler ve katkı
-
-| Aradığın | Rehber |
-| --- | --- |
-| Komutlar, görevler ve son işlerin özeti | [Komut rehberi](docs/v3/QUICKSTART.md) |
-| Açılış hafızası, kişilik ve arşivleme | [Companion](docs/v3/COMPANION-PARITY.md) |
-| Çalışma alanları ve not bağlantıları | [V3.13.0 yenilikleri](docs/v3/releases/3.13.0.md) |
-| Teknik mimari ve kaynak biçimi | [V3 belgeleri](docs/v3/README.md) · [Runtime](docs/v3/RUNTIME.md) · [Markdown](docs/v3/MARKDOWN.md) |
-| Neler test edildi? | [Platform testleri](docs/v3/PLATFORM-TESTS.md) · [Gerçek istemciler](docs/v3/LIVE-CLIENTS.md) |
-| Bir hata veya katkı | [Issue aç](https://github.com/avenoxai/avenoxbeyin/issues) · [Katkı rehberi](CONTRIBUTING.md) |
-
-Avenox'un günlük ikinci beyin iş akışlarından geliştirildi. Katkı veren herkese teşekkürler. V2 bilgi derleme fikri için [Karpathy'nin bilgi tabanı deseninden](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) yararlanıldı.
+Jarvis açıq mənbəli [AvenoxBeyin](https://github.com/avenoxai/avenoxbeyin) (MIT) üzərində qurulub.
