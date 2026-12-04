@@ -12,6 +12,7 @@ Installer hooks:
                                one-time .agents/skills-local additions
 
 Command line (run from the vault root):
+    beyin_v3_jarvis.py seed      one-time skills-local additions for a vault that was updated, not installed
     beyin_v3_jarvis.py scan      read-only description of this computer (never file contents)
     beyin_v3_jarvis.py launcher  create the `jarvis` command and an optional desktop shortcut
     beyin_v3_jarvis.py bypass    show / enable / disable Claude Code bypass-permissions mode
@@ -118,6 +119,27 @@ def prepare(vault, state):
         import beyin_v3_companion as companion
         companion.STARTERS = {**companion.STARTERS, **DATA.STARTERS}
     return seed_local(vault, state)
+
+
+def seed(vault):
+    """The non-companion part of prepare() for a vault that reached Jarvis through `update`.
+
+    An update only replaces managed files; it never runs the installer's bootstrap hooks.
+    """
+    vault = Path(vault).resolve()
+    try:
+        pinned = json.loads((vault / '.beyin-runtime.json').read_text(encoding='utf-8-sig')).get('state')
+    except (OSError, ValueError, AttributeError):
+        pinned = None
+    if not isinstance(pinned, str) or not Path(pinned).expanduser().is_absolute():
+        raise ValueError('Not an installed Jarvis vault: ' + str(vault))
+    state = Path(pinned).expanduser()
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        dropped = drop_foreign_release_cache(state)
+    finally:
+        sys.path.pop(0)
+    return dict(seed_local(vault, state), foreign_release_cache_dropped=dropped)
 
 
 # --------------------------------------------------------------------------- read-only scan
@@ -629,6 +651,8 @@ def bypass(action='status', path=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description='Jarvis helpers: read-only computer scan, launcher, bypass mode.')
     commands = parser.add_subparsers(dest='command', required=True)
+    seed_parser = commands.add_parser('seed', help='create the one-time skills-local additions (after an update)')
+    seed_parser.add_argument('--vault', type=Path, default=Path.cwd())
     scan_parser = commands.add_parser('scan', help='describe this computer; reads names and dates, never file contents')
     scan_parser.add_argument('--folder', action='append', default=[], help='scan only this folder; repeatable')
     scan_parser.add_argument('--home', action='store_true',
@@ -652,7 +676,9 @@ def main(argv=None):
         except (AttributeError, ValueError):
             pass
     try:
-        if args.command == 'scan':
+        if args.command == 'seed':
+            result = seed(args.vault)
+        elif args.command == 'scan':
             result = scan(args.folder, apps=not args.no_apps, whole_home=args.home)
         elif args.command == 'launcher':
             result = launcher(args.vault, args.desktop, args.bypass, args.force)

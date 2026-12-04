@@ -330,7 +330,15 @@ print('OK')
         Push-Location -LiteralPath $Vault
         try {
             if (Test-Path -LiteralPath (Join-Path $Vault '.beyin-version')) {
-                $freshInstall = -not (Test-Path -LiteralPath $skill)
+                # "Fresh" means the user has not been introduced yet: no identity note, or still the starter text.
+                $freshInstall = $true
+                foreach ($folder in @(Get-ChildItem -LiteralPath $Vault -Directory -ErrorAction SilentlyContinue)) {
+                    $core = Join-Path $folder.FullName 'Core.md'
+                    if (Test-Path -LiteralPath $core) {
+                        $coreText = [IO.File]::ReadAllText($core, [Text.Encoding]::UTF8)
+                        if (-not $coreText.Contains((T 'H\u0259l\u0259 tan\u0131\u015f olmam\u0131\u015f\u0131q'))) { $freshInstall = $false }
+                    }
+                }
                 Say '  M\u00f6vcud qurulum tap\u0131ld\u0131: qeydl\u0259riniz qorunaraq yenil\u0259nir...'
                 Invoke-Py 'beyin.py' 'update' '--package' $zip | Out-Null
                 $updateCode = $LASTEXITCODE
@@ -342,6 +350,7 @@ print('OK')
                     Invoke-Py $installer '--vault' $Vault | Out-Null
                     if ($LASTEXITCODE -ne 0) { throw (T 'M\u00f6vcud qurulum yenil\u0259n\u0259 bilm\u0259di. Yuxar\u0131dak\u0131 x\u0259ta mesaj\u0131na bax\u0131n; qeydl\u0259riniz\u0259 toxunulmay\u0131b.') }
                 }
+                Invoke-Py (Join-Path $Vault '.claude\scripts\beyin_v3_jarvis.py') 'seed' '--vault' $Vault | Out-Null
                 Ok 'Qurulum yenil\u0259ndi.'
             } else {
                 Invoke-Py $installer '--vault' $Vault | Out-Null

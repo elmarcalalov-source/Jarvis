@@ -214,7 +214,12 @@ python3 "<tmp>/pkg/scripts/install_v3.py" --vault "<vault>"
 <python> beyin.py update --package <zip>
 ```
 
-`updated` — versiya dəyişdi; `noop` — artıq yenidir; hər ikisi uğurdur. Lazım olsa `<python> beyin.py rollback` ilə tam geri qaytarılır. Şəbəkə xətası (məsələn `http_403`) "yenidir" demək deyil.
+`updated` — versiya dəyişdi; `noop` — artıq yenidir; hər ikisi uğurdur. Yeniləmədən sonra bir dəfə bunu da işlət (Azərbaycan dili əlavələri yoxdursa yaradır, varsa toxunmur):
+
+```text
+<python> .claude/scripts/beyin_v3_jarvis.py seed
+```
+ Lazım olsa `<python> beyin.py rollback` ilə tam geri qaytarılır. Şəbəkə xətası (məsələn `http_403`) "yenidir" demək deyil.
 
 **AvenoxBeyin-dən Jarvis-ə keçid:** vault başqa paylamadan (orijinal AvenoxBeyin) qurulubsa və `update` `noop` qaytarırsa, amma `.agents/skills/jarvis-tanis/SKILL.md` yoxdursa, 3a-dakı installer əmrini eyni `<vault>` üzərində işlət: qeydlər və mövcud kimlik (Core.md) qorunur, yalnız idarə olunan fayllar və yeniləmə kanalı Jarvis-ə keçir.
 

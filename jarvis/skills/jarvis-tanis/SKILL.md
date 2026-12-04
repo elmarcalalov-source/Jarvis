@@ -166,7 +166,7 @@ Jev adlı uzaq məsləhətçi API açarı tələb edir və standart olaraq sönd
 
 ### Əlavələr paketi (`skill-import` üçün)
 
-`ruya`, `video-motoru`, `gorsel-tasarim` və `kullanim-paneli` əsas paketdə deyil; rəsmi release-in ikinci faylındadır: `jarvis-extras-X.Y.Z.zip` və `jarvis-extras-X.Y.Z.zip.sha256` (X.Y.Z — vault-dakı `.beyin-version`). Ünvan: `https://github.com/elmarcalalov-source/Jarvis/releases/download/vX.Y.Z/<fayl>`. Yüklə, SHA-256-nı yoxla (uyğun gəlməsə dayan), müvəqqəti qovluğa aç (hər üzvün həmin qovluqda qaldığını yoxla), sonra vault kökündə:
+`ruya`, `video-motoru`, `gorsel-tasarim` və `kullanim-paneli` əsas paketdə deyil; rəsmi release-in ikinci faylındadır: `jarvis-extras-X.Y.Z.zip` və `jarvis-extras-X.Y.Z.zip.sha256` (X.Y.Z — vault-dakı `.beyin-version`). Ünvan: `https://github.com/elmarcalalov-source/Jarvis/releases/download/vX.Y.Z/<fayl>`. Yüklə, SHA-256-nı yoxla (uyğun gəlməsə dayan), müvəqqəti qovluğa aç (hər üzvün həmin qovluqda qaldığını yoxla; bu arxivdə `manifest.json` olmur, içində yalnız `extras/` qovluğu olmalıdır), sonra vault kökündə:
 
 ```text
 python3 beyin.py skill-import --source "<açılmış-qovluq>/extras/ruya"

@@ -35,7 +35,9 @@ Niyə məlumat `.py` faylına yığılır? Release paketi və köhnə updater-l�
 | `.gitignore` | `/dist/` |
 | `.github/workflows/` | Çıxarılıb (upstream CI burada işlədilmir; `upstream-sync.sh` hər birləşdirmədən sonra yenidən çıxarır) |
 
-Overlay yalnız **release paketində** (kökdə `manifest.json` olanda) və ya `BEYIN_JARVIS_OVERLAY=1` ilə aktivdir. Mənbə qovluğundan birbaşa qurulum sadə upstream kimi davranır — buna görə upstream test dəsti dəyişmədən keçir.
+Overlay release paketinin işlədiyi hər yerdə aktivdir (açılmış paket və ya updater-in müvəqqəti qovluğu). Mənbə qovluğunda (`jarvis/VERSION` faylı ilə tanınır) isə söndürülüb və qurulum sadə upstream kimi davranır — buna görə upstream test dəsti dəyişmədən keçir; orada `BEYIN_JARVIS_OVERLAY=1` onu açır.
+
+`update` yalnız idarə olunan faylları dəyişir və installer qarmaqlarını işlətmir: upstream vault-u `update` ilə Jarvis-ə keçəndə bacarıq və skriptlər gəlir, `skills-local` əlavələri isə `beyin_v3_jarvis.py seed` ilə bir dəfə səpilir (jarvis.md və quraşdırıcı bunu özü edir).
 
 Yeniləmə kanalı: yeni buraxılışlar yalnız `CHANNEL` deposundan soruşulur. Upstream adları `OFFICIAL_WEBS`-də yalnız köhnə keşin doğrulanması üçün qalır; Jarvis-ə keçid zamanı `prepare()` yad keşi unudur.
 

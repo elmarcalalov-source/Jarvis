@@ -330,7 +330,15 @@ print('OK')
         Push-Location -LiteralPath $Vault
         try {
             if (Test-Path -LiteralPath (Join-Path $Vault '.beyin-version')) {
-                $freshInstall = -not (Test-Path -LiteralPath $skill)
+                # "Fresh" means the user has not been introduced yet: no identity note, or still the starter text.
+                $freshInstall = $true
+                foreach ($folder in @(Get-ChildItem -LiteralPath $Vault -Directory -ErrorAction SilentlyContinue)) {
+                    $core = Join-Path $folder.FullName 'Core.md'
+                    if (Test-Path -LiteralPath $core) {
+                        $coreText = [IO.File]::ReadAllText($core, [Text.Encoding]::UTF8)
+                        if (-not $coreText.Contains((T 'Hələ tanış olmamışıq'))) { $freshInstall = $false }
+                    }
+                }
                 Say '  Mövcud qurulum tapıldı: qeydləriniz qorunaraq yenilənir...'
                 Invoke-Py 'beyin.py' 'update' '--package' $zip | Out-Null
                 $updateCode = $LASTEXITCODE
@@ -342,6 +350,7 @@ print('OK')
                     Invoke-Py $installer '--vault' $Vault | Out-Null
                     if ($LASTEXITCODE -ne 0) { throw (T 'Mövcud qurulum yenilənə bilmədi. Yuxarıdakı xəta mesajına baxın; qeydlərinizə toxunulmayıb.') }
                 }
+                Invoke-Py (Join-Path $Vault '.claude\scripts\beyin_v3_jarvis.py') 'seed' '--vault' $Vault | Out-Null
                 Ok 'Qurulum yeniləndi.'
             } else {
                 Invoke-Py $installer '--vault' $Vault | Out-Null

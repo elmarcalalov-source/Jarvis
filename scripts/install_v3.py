@@ -448,9 +448,10 @@ EMBEDDED_SKILLS = ((AUDIT_SKILL, AUDIT_SKILL_TEXT), (DATA_PULL_SKILL, DATA_PULL_
 def _jarvis_overlay():
     """Jarvis distribution hook: all Jarvis content lives in beyin_v3_jarvis.py (see jarvis/)."""
     path = ROOT / "template/.claude/scripts/beyin_v3_jarvis.py"
-    # Active in a release package (manifest.json present). A source checkout stays plain upstream,
-    # so the upstream test suite runs unchanged; BEYIN_JARVIS_OVERLAY=1 turns it on there.
-    if not path.is_file() or not ((ROOT / "manifest.json").is_file() or os.environ.get("BEYIN_JARVIS_OVERLAY") == "1"):
+    # Active wherever a release package runs (extracted, or staged by an updater). The source
+    # checkout, recognised by its jarvis/ folder, stays plain upstream so the upstream test suite
+    # runs unchanged; BEYIN_JARVIS_OVERLAY=1 turns the overlay on there.
+    if not path.is_file() or ((ROOT / "jarvis/VERSION").is_file() and os.environ.get("BEYIN_JARVIS_OVERLAY") != "1"):
         return None
     spec = importlib.util.spec_from_file_location("beyin_install_jarvis", path)
     module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)

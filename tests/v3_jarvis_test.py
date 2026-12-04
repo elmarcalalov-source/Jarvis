@@ -197,6 +197,32 @@ class InstallTest(unittest.TestCase):
         self.assertNotIn('jarvis-tanis', result['skills']['synced'])
         self.assertFalse((self.vault / '.agents/skills-local').exists())
 
+    def test_update_from_an_upstream_vault_brings_the_skill_and_seed_adds_the_rest(self):
+        self.install(overlay=False)
+        core = self.vault / '🔮 850-Companion/Core.md'
+        before = core.read_bytes()
+        package = self.root / 'beyin-v3-9.9.9.zip'
+        built = subprocess.run([sys.executable, str(ROOT / 'scripts/build_v3_release.py'), '--output', str(package),
+                                '--version', '9.9.9'], capture_output=True)
+        self.assertEqual(built.returncode, 0, built.stderr.decode())
+        result = run_python(self.vault / 'beyin.py', ['update', '--package', package], self.vault, self.env)
+        self.assertEqual(result.returncode, 0, result.stderr.decode('utf-8', errors='replace'))
+        self.assertEqual(json.loads(result.stdout)['status'], 'updated')
+        for root in SKILL_ROOTS:
+            self.assertTrue((self.vault / root / 'skills/jarvis-tanis/SKILL.md').is_file())
+        self.assertEqual(core.read_bytes(), before)
+        self.assertFalse((self.vault / '.agents/skills-local').exists())
+        helper = self.vault / '.claude/scripts/beyin_v3_jarvis.py'
+        seeded = run_python(helper, ['seed', '--vault', self.vault], self.vault, self.env)
+        self.assertEqual(seeded.returncode, 0, seeded.stderr.decode('utf-8', errors='replace'))
+        self.assertEqual(json.loads(seeded.stdout)['status'], 'seeded')
+        self.assertTrue((self.vault / '.agents/skills-local/beyin.md').is_file())
+        again = run_python(helper, ['seed', '--vault', self.vault], self.vault, self.env)
+        self.assertEqual(json.loads(again.stdout)['status'], 'existing')
+        rolled = run_python(self.vault / 'beyin.py', ['rollback'], self.vault, self.env)
+        self.assertEqual(rolled.returncode, 0, rolled.stderr.decode('utf-8', errors='replace'))
+        self.assertFalse((self.vault / '.agents/skills/jarvis-tanis/SKILL.md').exists())
+
     def test_release_package_carries_the_overlay_and_turns_it_on(self):
         package = self.root / 'beyin-v3-3.99.0.zip'
         built = subprocess.run([sys.executable, str(ROOT / 'scripts/build_v3_release.py'), '--output', str(package),
