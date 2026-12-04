@@ -444,6 +444,23 @@ mı? Varsa konu başına tek satır yaz, yoksa "yok" yaz.
 # Starter skills whose text lives in this installer, in install order.
 EMBEDDED_SKILLS = ((AUDIT_SKILL, AUDIT_SKILL_TEXT), (DATA_PULL_SKILL, DATA_PULL_SKILL_TEXT))
 
+
+def _jarvis_overlay():
+    """Jarvis distribution hook: all Jarvis content lives in beyin_v3_jarvis.py (see jarvis/)."""
+    path = ROOT / "template/.claude/scripts/beyin_v3_jarvis.py"
+    # Active in a release package (manifest.json present). A source checkout stays plain upstream,
+    # so the upstream test suite runs unchanged; BEYIN_JARVIS_OVERLAY=1 turns it on there.
+    if not path.is_file() or not ((ROOT / "manifest.json").is_file() or os.environ.get("BEYIN_JARVIS_OVERLAY") == "1"):
+        return None
+    spec = importlib.util.spec_from_file_location("beyin_install_jarvis", path)
+    module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+    return module
+
+
+JARVIS = _jarvis_overlay()
+if JARVIS:
+    EMBEDDED_SKILLS += JARVIS.EMBEDDED_SKILLS
+
 def managed_handler(handler, previous, kept=()):
     command = handler.get("command", "")
     serialized = command + " " + " ".join(str(arg) for arg in handler.get("args", []))
@@ -1414,11 +1431,12 @@ On an empty local context search, use a configured note-language hint to retry w
     if sorted(user_excluded) != stored_excluded:
         exclusions.save_exclusions(vault, user_excluded)
     from beyin_v3_companion import initialize
+    jarvis = JARVIS.prepare(vault, state) if JARVIS else None  # Jarvis hook
     companion = initialize(vault, state)
     result = {'status':'installed','files':len(planned),'trust_review_required':True,'kept_legacy':kept,
               'excluded_components': sorted(user_excluded),
               'removed': removed, 'preserved_excluded': preserved_excluded,
-              'companion': companion,
+              'companion': companion, **({'jarvis': jarvis} if jarvis else {}),
               'update_notice': 'New releases are checked on GitHub at most daily; notes are not sent. Disable with beyin.py preferences --update-notifications off.',
               'skills':{'synced':[s for s in ('beyin','beyin-doktor','beyin-guncelle', *(n for n, _ in EMBEDDED_SKILLS))
                                   if s not in kept_user_skills and not is_component_excluded(f'.agents/skills/{s}/', user_excluded)],
