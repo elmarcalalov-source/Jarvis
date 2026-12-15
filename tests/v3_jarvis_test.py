@@ -102,7 +102,10 @@ class ChannelTest(unittest.TestCase):
     def test_updates_come_only_from_the_jarvis_repository(self):
         self.assertEqual(releases.CHANNEL, SLUG)
         self.assertEqual(releases.OFFICIAL, 'https://api.github.com/repos/' + SLUG + '/releases/latest')
-        self.assertEqual(updater.OFFICIAL, releases.OFFICIAL)
+        # update.py no longer carries its own channel constant; it fetches through
+        # beyin_v3_releases (asserted above), so the Jarvis repo is the only update source.
+        self.assertFalse(hasattr(updater, 'OFFICIAL'))
+        self.assertIn('beyin_v3_releases', Path(updater.__file__).read_text(encoding='utf-8'))
         self.assertEqual(releases.WEB, 'https://github.com/' + SLUG + '/releases/')
         self.assertEqual(releases.OFFICIAL_WEBS[0], releases.WEB)
         metadata = releases.release_metadata(self.release(releases.WEB))

@@ -28,8 +28,7 @@ Niyə məlumat `.py` faylına yığılır? Release paketi və köhnə updater-l�
 | Fayl | Dəyişiklik |
 |---|---|
 | `scripts/install_v3.py` | `_jarvis_overlay()` qarmağı (`EMBEDDED_SKILLS` sətrindən sonra) və companion bootstrap-dan əvvəl bir sətir `JARVIS.prepare(...)` |
-| `template/.claude/scripts/beyin_v3_releases.py` | `CHANNEL` sabiti; `OFFICIAL`, `WEB`, `OFFICIAL_WEBS` ondan qurulur |
-| `template/.claude/scripts/beyin_v3_update.py` | `OFFICIAL` sabiti (bir sətir) |
+| `template/.claude/scripts/beyin_v3_releases.py` | `CHANNEL` sabiti; `OFFICIAL`, `WEB`, `OFFICIAL_WEBS` ondan qurulur. Yeniləmə kanalı tamamilə buradadır — `beyin_v3_update.py` 3.28.1-dən bunu `import` edir, öz sabiti yoxdur (əvvəlki `OFFICIAL` qarmağı artıq lazımsızdır). |
 | `LICENSE` | Əlavə müəllif sətri (orijinal Avenox sətri qalır — MIT tələbi) |
 | `README.md` | Tam əvəz olunub; orijinal `docs/UPSTREAM-README.md`-dədir |
 | `.gitignore` | `/dist/` |
