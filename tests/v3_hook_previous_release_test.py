@@ -123,8 +123,14 @@ class PreviousReleaseTest(unittest.TestCase):
                     self.assertEqual(new[stage][name], old[stage][name], name)
         self.assertEqual(new['reinstall'][0], old['reinstall'][0])
         self.assertEqual(set(new['plan']) - set(old['plan']), NEW_PLAN_FIELDS)
+        # Jarvis: the overlay adds its own two managed scripts; every other planned path must match.
+        overlay = {'.claude/scripts/beyin_v3_jarvis.py', '.claude/scripts/beyin_v3_jarvis_data.py'}
         for field, value in old['plan'].items():
-            self.assertEqual(new['plan'][field], value, field)
+            planned = new['plan'][field]
+            if isinstance(planned, list):
+                self.assertTrue(set(planned) - set(value) <= overlay, field)
+                planned = [item for item in planned if item not in overlay or item in value]
+            self.assertEqual(planned, value, field)
 
     def beyin(self, raw):
         def text(command):

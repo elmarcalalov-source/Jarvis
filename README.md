@@ -58,6 +58,23 @@ Nə lazımdır: **Windows 10/11** (macOS və Linux da dəstəklənir), internet 
 
 Skripti təkrar işlətmək təhlükəsizdir: mövcud qurulumu yoxlayır və yeniləyir, qeydlərinizə toxunmur.
 
+### Variant 1b — bir sətirlə (macOS)
+
+1. **Terminal**-ı açın (Spotlight: ⌘ + Boşluq, "Terminal" yazın).
+2. Bu sətri yapışdırıb **Enter** basın:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/elmarcalalov-source/Jarvis/main/jarvis-install.sh | bash
+   ```
+
+3. Suallara cavab verin (**B** = bəli, **X** = xeyr). Skript Windows versiyası ilə eyni addımları keçir:
+   Python 3.11+ yoxdursa onu admin şifrəsi istəmədən istifadəçi qovluğuna qurur (`uv` ilə), Claude Code-u
+   rəsmi quraşdırıcı ilə qurur, hesaba girişi açır, Jarvis-i `~/Jarvis`-ə qurur (paketin SHA-256 yoxlaması ilə),
+   masaüstünə **Jarvis.command**, terminal üçün isə `jarvis` əmri qoyur.
+
+Səssiz rejim: `... | bash -s -- --yes` (seçimlər: `--vault <yol>`, `--bypass`, `--model <fable|opus|sonnet|haiku>`, `--no-launch`).
+Başqa maşından (məs. git ilə) köçürülmüş Jarvis qovluğunda da işlədin: skript qovluğu bu Mac-ə bağlayır, qeydlərə toxunmur.
+
 ### Variant 2 — linki Claude Code-a yapışdırın
 
 Claude Code artıq qurulubsa (qurulmayıbsa: PowerShell-də `irm https://claude.ai/install.ps1 | iex`, sonra `claude` yazıb hesabınıza daxil olun):
@@ -135,7 +152,7 @@ Alternativ: Variant 1-dəki sətri yenidən işlədin.
 
 **Başqa kompüterə köçürə bilərəm?** Bəli: Jarvis qovluğunu köçürün və yeni kompüterdə quraşdırıcını işlədin.
 
-**Nəsə işləmir.** Jarvis-ə "Jarvis işləyirmi?" deyin. Qurulum zamanı xəta olubsa, jurnal: `%LOCALAPPDATA%\Jarvis\install.log`. Sual və təkliflər: [Issues](https://github.com/elmarcalalov-source/Jarvis/issues).
+**Nəsə işləmir.** Jarvis-ə "Jarvis işləyirmi?" deyin. Qurulum zamanı xəta olubsa, jurnal: `%LOCALAPPDATA%\Jarvis\install.log` (macOS: `~/Library/Logs/Jarvis/install.log`). Sual və təkliflər: [Issues](https://github.com/elmarcalalov-source/Jarvis/issues).
 
 ## Tərtibatçılar üçün
 

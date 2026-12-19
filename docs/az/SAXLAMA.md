@@ -8,6 +8,7 @@ Jarvis açıq mənbəli [AvenoxBeyin](https://github.com/avenoxai/avenoxbeyin) m
 |---|---|
 | `README.md`, `jarvis.md`, `AGENTS.md`, `CLAUDE.md` | İstifadəçi və agent üçün giriş nöqtələri |
 | `jarvis-install.ps1` | Windows bir-sətirlik quraşdırıcı (**generasiya olunur**, ASCII) |
+| `jarvis-install.sh` | macOS bir-sətirlik quraşdırıcı (əl ilə yazılır, UTF-8 bash 3.2; `.ps1` ilə eyni 5 addım) |
 | `tools/jarvis-install.src.ps1` | Quraşdırıcının oxunaqlı mənbəyi (Azərbaycan hərfləri ilə) |
 | `jarvis/skills/jarvis-tanis/SKILL.md` | Tanışlıq bacarığı (müsahibə, kompüter analizi, imkanlar) |
 | `jarvis/companion/*.md` | Yeni qurulum üçün Azərbaycan dilli başlanğıc qeydlər (Core, Kurallar, Last-Session, Journal) |
@@ -29,6 +30,7 @@ Niyə məlumat `.py` faylına yığılır? Release paketi və köhnə updater-l�
 |---|---|
 | `scripts/install_v3.py` | `_jarvis_overlay()` qarmağı (`EMBEDDED_SKILLS` sətrindən sonra) və companion bootstrap-dan əvvəl bir sətir `JARVIS.prepare(...)` |
 | `template/.claude/scripts/beyin_v3_releases.py` | `CHANNEL` sabiti; `OFFICIAL`, `WEB`, `OFFICIAL_WEBS` ondan qurulur. Yeniləmə kanalı tamamilə buradadır — `beyin_v3_update.py` 3.28.1-dən bunu `import` edir, öz sabiti yoxdur (əvvəlki `OFFICIAL` qarmağı artıq lazımsızdır). |
+| `tests/v3_hook_previous_release_test.py` | Plan müqayisəsində iki overlay skripti (`beyin_v3_jarvis*.py`) gözlənilən fərq sayılır |
 | `LICENSE` | Əlavə müəllif sətri (orijinal Avenox sətri qalır — MIT tələbi) |
 | `README.md` | Tam əvəz olunub; orijinal `docs/UPSTREAM-README.md`-dədir |
 | `.gitignore` | `/dist/` |

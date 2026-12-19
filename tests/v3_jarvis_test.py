@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -22,7 +23,7 @@ import beyin_v3_update as updater
 
 SLUG = 'elmarcalalov-source/Jarvis'
 SKILL_ROOTS = ('.agents', '.claude', '.kiro')
-JARVIS_FILES = ('README.md', 'jarvis.md', 'jarvis-install.ps1', 'AGENTS.md', 'CLAUDE.md', 'docs/az', 'jarvis', 'tools',
+JARVIS_FILES = ('README.md', 'jarvis.md', 'jarvis-install.ps1', 'jarvis-install.sh', 'AGENTS.md', 'CLAUDE.md', 'docs/az', 'jarvis', 'tools',
                 'template/.claude/scripts/beyin_v3_jarvis.py', 'template/.claude/scripts/beyin_v3_jarvis_data.py')
 
 
@@ -50,6 +51,21 @@ class GeneratedFilesTest(unittest.TestCase):
             self.assertIn(phrase, text)
         self.assertEqual(text.count('{'), text.count('}'))
 
+    def test_macos_installer_verifies_the_release_and_keeps_the_same_steps(self):
+        path = ROOT / 'jarvis-install.sh'
+        text = path.read_text(encoding='utf-8')
+        self.assertNotIn('\r', text)
+        self.assertTrue(text.startswith('#!/bin/bash\n'))
+        self.assertTrue(os.access(path, os.X_OK))
+        for phrase in ('releases/latest', '.sha256', 'shasum -a 256', 'install_v3.py', 'beyin.py update --package',
+                       'claude auth login', 'https://claude.ai/install.sh', 'python install 3.12', 'bypass on',
+                       'seed --vault', 'install.log', 'jarvis-tanis', '</dev/tty', 'is_relative_to'):
+            self.assertIn(phrase, text)
+        self.assertNotIn('avenoxai', text)
+        if shutil.which('bash'):
+            result = subprocess.run(['bash', '-n', str(path)], capture_output=True)
+            self.assertEqual(result.returncode, 0, result.stderr.decode())
+
     def test_skill_has_frontmatter_and_local_addition_pointer(self):
         text = dict(jarvis.EMBEDDED_SKILLS)['jarvis-tanis']
         self.assertTrue(text.startswith('---\nname: jarvis-tanis\ndescription: '))
@@ -74,6 +90,7 @@ class EntryPointTest(unittest.TestCase):
         raw = 'https://raw.githubusercontent.com/' + SLUG + '/main/jarvis.md'
         self.assertLess(readme.index(raw), 1500)
         self.assertIn('jarvis-install.ps1 | iex', readme)
+        self.assertIn('jarvis-install.sh | bash', readme)
         self.assertIn('AvenoxBeyin', readme)
         self.assertIn('jarvis.md', (ROOT / 'AGENTS.md').read_text(encoding='utf-8'))
         self.assertEqual((ROOT / 'CLAUDE.md').read_text(encoding='utf-8').strip(), '@AGENTS.md')
