@@ -69,12 +69,21 @@ if [ -n "$(git ls-files -- .github/workflows)" ]; then
   git rm -r --quiet --force --ignore-unmatch -- .github/workflows >/dev/null 2>&1
   auto_resolved="- \`.github/workflows/\` yenidən çıxarıldı (upstream CI Jarvis deposunda işlədilmir)."
 fi
+# README.md Jarvis-də tam əvəz olunub (bax docs/az/SAXLAMA.md): upstream onu dəyişibsə, münaqişə olsa da
+# olmasa da Jarvis README-si saxlanır, upstream mətni isə docs/UPSTREAM-README.md-yə yazılır ki, qarışmasın.
+if ! git diff --quiet "$base" upstream/main -- README.md; then
+  git checkout --quiet main -- README.md
+  git show upstream/main:README.md > docs/UPSTREAM-README.md
+  git add -- README.md docs/UPSTREAM-README.md
+  auto_resolved="${auto_resolved:+$auto_resolved
+}- \`README.md\`: Jarvis README-si saxlanıldı; upstream README \`docs/UPSTREAM-README.md\`-yə yazıldı."
+fi
 conflicts="$(git diff --name-only --diff-filter=U)"
 if [ "$merge_status" -ne 0 ] && [ -z "$conflicts" ]; then
-  # Yalnız iş axını münaqişələri idi: merge-i tamamla.
+  # Yalnız avtomatik həll olunan münaqişələr idi (iş axınları, README): merge-i tamamla.
   git "${committer[@]}" commit --quiet --no-edit && merge_status=0
 elif [ "$merge_status" -eq 0 ] && [ -n "$(git status --porcelain)" ]; then
-  git "${committer[@]}" commit --quiet -m "Drop upstream CI workflows after merge"
+  git "${committer[@]}" commit --quiet -m "Jarvis post-merge fixups: drop upstream CI, keep Jarvis README"
 fi
 
 test_summary="işlədilmədi (merge münaqişəsi var)"

@@ -32,7 +32,7 @@ Niyə məlumat `.py` faylına yığılır? Release paketi və köhnə updater-l�
 | `template/.claude/scripts/beyin_v3_releases.py` | `CHANNEL` sabiti; `OFFICIAL`, `WEB`, `OFFICIAL_WEBS` ondan qurulur. Yeniləmə kanalı tamamilə buradadır — `beyin_v3_update.py` 3.28.1-dən bunu `import` edir, öz sabiti yoxdur (əvvəlki `OFFICIAL` qarmağı artıq lazımsızdır). |
 | `tests/v3_hook_previous_release_test.py` | Plan müqayisəsində iki overlay skripti (`beyin_v3_jarvis*.py`) gözlənilən fərq sayılır |
 | `LICENSE` | Əlavə müəllif sətri (orijinal Avenox sətri qalır — MIT tələbi) |
-| `README.md` | Tam əvəz olunub; orijinal `docs/UPSTREAM-README.md`-dədir |
+| `README.md` | Tam əvəz olunub; orijinal `docs/UPSTREAM-README.md`-dədir (`upstream-sync.sh` hər birləşmədə Jarvis README-sini saxlayır və upstream README-ni ora yazır) |
 | `.gitignore` | `/dist/` |
 | `.github/workflows/` | Çıxarılıb (upstream CI burada işlədilmir; `upstream-sync.sh` hər birləşdirmədən sonra yenidən çıxarır) |
 
